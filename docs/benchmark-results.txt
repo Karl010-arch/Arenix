@@ -1,0 +1,24 @@
+
+=== ARENIX | allocation and reuse ===
+First value: 42 | 64-byte-aligned record value: 123 | address modulo 64 = 0
+blocks=1 reserved=256 requested=68 padding=60 unused=128 allocations=2 peak_requested=68 bytes
+After reset (old pointers invalid): blocks=1 reserved=256 requested=0 padding=0 unused=256 allocations=0 peak_requested=68 bytes
+New value after reuse: 99
+After release: blocks=0 reserved=0 requested=0 padding=0 unused=0 allocations=0 peak_requested=68 bytes
+
+=== Allocator benchmark | 200000 records x 64 bytes ===
+Heap new/delete     : 22.064 ms
+Arena cold + reset  : 5.811 ms
+Arena reuse + reset : 3.236 ms
+Arena build/release : 6.163 ms
+Arena retained      : 12845056 bytes (196 blocks)
+Checksum            : 19999900000
+Heap / reused arena : 6.819x
+
+=== Cache locality benchmark | same data, different traversal ===
+Sequential indices : 0.436 ms
+Shuffled indices   : 0.573 ms
+Working set        : 12800000 bytes
+Checksum           : 19999900000
+Median elapsed time; not measured hardware cache misses.
+Results vary by CPU, allocator, workload and build flags.
